@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mango Tap — Rahul</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <div class="scene">
+      <!-- interactive mango SVG -->
+      <svg id="mangoSVG" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- background glow -->
+        <defs>
+          <filter id="soft">
+            <feGaussianBlur stdDeviation="12" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- shadow -->
+        <ellipse cx="300" cy="520" rx="160" ry="30" fill="#000" opacity="0.12"/>
+
+        <!-- whole mango group (initial) -->
+        <g id="whole" style="transform-origin:300px 300px;">
+          <ellipse id="mangoBody" cx="300" cy="300" rx="150" ry="200" fill="#ffb347" />
+          <!-- skin gradient overlay -->
+          <path id="skin" d="M170,250 C190,100 410,100 430,250 C440,320 380,360 300,360 C220,360 170,320 170,250 Z" fill="#ff9a3c"/>
+          <!-- leaf -->
+          <path d="M360 120 C415 115 455 170 410 190 C375 205 340 165 360 120 Z" fill="#2b7a2f" />
+        </g>
+
+        <!-- peeled layer (peel moves right) -->
+        <g id="peel" opacity="0">
+          <path d="M170,250 C200,110 420,110 450,250 C460,320 400,360 320,360 C240,360 170,320 170,250 Z"
+                fill="#fff6d1" stroke="#ffd46a" stroke-width="4" />
+        </g>
+
+        <!-- halves -->
+        <g id="halves" opacity="0">
+          <!-- left half -->
+          <path id="leftHalf" d="M300,300 C230,300 200,250 200,210 C200,170 240,110 300,110 C330,110 360,140 360,185 C360,250 330,300 300,300 Z"
+                fill="#ffbf47"/>
+          <!-- right half -->
+          <path id="rightHalf" d="M300,300 C370,300 400,250 400,210 C400,170 360,110 300,110 C270,110 240,140 240,185 C240,250 270,300 300,300 Z"
+                fill="#ffb347"/>
+        </g>
+
+        <!-- quarters -->
+        <g id="quarters" opacity="0">
+          <g id="q1"><path d="M300,300 C270,300 240,260 240,220 C240,180 270,140 300,140 Z" fill="#ffc45e"/></g>
+          <g id="q2"><path d="M300,300 C330,300 360,260 360,220 C360,180 330,140 300,140 Z" fill="#ffbe4b"/></g>
+          <g id="q3"><path d="M300,300 C270,300 240,340 240,380 C240,420 270,460 300,460 Z" fill="#ffcf66"/></g>
+          <g id="q4"><path d="M300,300 C330,300 360,340 360,380 C360,420 330,460 300,460 Z" fill="#ffb85a"/></g>
+        </g>
+
+        <!-- seed -->
+        <g id="seed" opacity="0" transform="translate(0,0)">
+          <ellipse cx="300" cy="300" rx="50" ry="80" fill="#8b5a2b" />
+        </g>
+
+      </svg>
+    </div>
+
+    <button id="restart" class="ghost">Restart</button>
+
+    <div id="quote" class="quote" aria-hidden="true">
+      <p>World is filled with kind people,<br>if you can't find one, be one!<br>— Rahul.</p>
+    </div>
+
+    <div

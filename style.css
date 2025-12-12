@@ -1,0 +1,68 @@
+:root{
+  --bg:#08060a;
+  --card:#0f0e12;
+  --accent:#ffb347;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(circle at 30% 10%, #131118 0%, #09060a 40%, var(--bg) 100%);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+main{width:100%; max-width:720px; padding:24px; text-align:center}
+.scene{width:100%; height:70vh; display:flex; align-items:center; justify-content:center; touch-action:manipulation}
+#sceneSvg, svg{max-width:460px; width:86vw; height:auto; cursor:pointer; user-select:none}
+
+#whole, #peel, #halves, #quarters, #seed { transition: transform 600ms ease, opacity 500ms ease; }
+
+#peel { transform-origin: 300px 300px; }
+#leftHalf, #rightHalf { transition: transform 700ms cubic-bezier(.2,.9,.2,1); transform-origin: 300px 300px; }
+#q1,#q2,#q3,#q4 { transition: transform 600ms cubic-bezier(.2,.9,.2,1); transform-origin: 300px 300px; }
+
+.quote{
+  margin-top:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:18px;
+  max-width:560px;
+  margin-left:auto;
+  margin-right:auto;
+  color:#fff;
+  opacity:0;
+  transform:translateY(12px) scale(0.98);
+  transition:opacity 480ms ease, transform 480ms ease;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+.quote.show{opacity:1; transform:translateY(0) scale(1);}
+
+.hint{margin-top:12px; color:#bdb5c3; font-size:14px}
+button.ghost{
+  margin-top:14px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+button.ghost:active{transform:translateY(1px)}
+
+/* staged classes used by JS */
+.peel-on { opacity:1; transform: translateX(100px) rotate(10deg) scale(1.02); }
+.whole-hidden { opacity:0; transform: scale(0.9) translateY(6px); pointer-events:none; }
+.halves-on { opacity:1; }
+.half-left-open { transform: translateX(-90px) rotate(-12deg); }
+.half-right-open { transform: translateX(90px) rotate(12deg); }
+
+.quarters-on { opacity:1; }
+.q1-open { transform: translate(-60px,-30px) rotate(-18deg) scale(0.98); }
+.q2-open { transform: translate(60px,-30px) rotate(18deg) scale(0.98); }
+.q3-open { transform: translate(-60px,30px) rotate(14deg) scale(0.98); }
+.q4-open { transform: translate(60px,30px) rotate(-14deg) scale(0.98); }
+
+.seed-on { opacity:1; transform: translateY(-6px) scale(1.02); }
